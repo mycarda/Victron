@@ -74,8 +74,24 @@ function InitialiseSolarChart() {
 
 function RenderSolarChart( data ) {
 
+  var axisPowerBounds = PowerAxisRange( MaxMin.solarPower.min, MaxMin.solarPower.max );
+  // console.log(`solar power axes ${axisPowerBounds[0]}, ${axisPowerBounds[1]}`);
+
   solarData.datasets[0].data = data;
   solarData.datasets[1].data = data;
   solarChart.data = solarData;
+  solarChart.options.scales.y1.max = axisPowerBounds[1];
+  solarChart.options.scales.y1.min = axisPowerBounds[0];
   solarChart.update();
 }
+
+function PowerAxisRange( pmin, pmax ) {
+  if ( pmax < 40 ) {
+    return [ 0,40 ];
+  }
+  if ( pmax < 20 ) {
+    return [ 0,20 ];
+  }
+  return[0,80];
+}
+

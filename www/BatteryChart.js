@@ -99,8 +99,43 @@ function InitialiseBatteryChart() {
 
 function RenderBatteryChart( data ) {
 
+  var axisVoltageBounds = VoltageAxisRange( MaxMin.batteryVoltage.min, MaxMin.batteryVoltage.max );
+  // console.log(`battery voltage axes ${axisVoltageBounds[0]}, ${axisVoltageBounds[1]}`);
+  var axisCurrentBounds = CurrentAxisRange( MaxMin.batteryCurrent.min, MaxMin.batteryCurrent.max );
+  // console.log(`battery current axes ${axisCurrentBounds[0]}, ${axisCurrentBounds[1]}`);
+
   batteryData.datasets[0].data = data;
   batteryData.datasets[1].data = data;
   batteryChart.data = batteryData;
+  batteryChart.options.scales.y.max = axisVoltageBounds[1];
+  batteryChart.options.scales.y.min = axisVoltageBounds[0];
+  batteryChart.options.scales.y1.max = axisCurrentBounds[1];
+  batteryChart.options.scales.y1.min = axisCurrentBounds[0];
   batteryChart.update();
+}
+
+function CurrentAxisRange( cmin, cmax ) {
+  if (cmin < -2500 || cmax > 2500 ) {
+    return [ -4000,4000 ];
+  }
+  if (cmin < -2000 || cmax > 2000 ) {
+    return [ -2500,2500 ];
+  }
+  if (cmin < -1000 || cmax > 1000 ) {
+    return [ -2000,2000 ];
+  }
+  if (cmin < -500 || cmax > 500 ) {
+    return [ -1000,1000 ];
+  }
+  return[0,100];
+}
+
+function VoltageAxisRange( vmin, vmax ) {
+  if (vmax < 14.5 && vmin > 10.5) {
+    return [10.5,14.5];
+  }
+  if (vmax < 14.5 && vmin > 12.5) {
+    return [12.5,14.5];
+  }
+  return [11,15];
 }

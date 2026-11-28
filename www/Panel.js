@@ -1,8 +1,8 @@
 function UpdatePanelValues( data ) {
   // console.log(`allData ${allData.length-1}, ${allData[ allData.length-1 ].x}, ${allData[ allData.length-1 ].batteryStatus}`);
 
-  var PanelModeValues = ["Off","V/C limited","Tracker"];
-  var CSValues = {"0":"Off","2":"Fault","3":"Bulk","4":"Absorption","5":"Float","6":"Storage","7":"Equalise", "245":"Starting up", "247":"Auto equalise","252":"External control"};
+  var PanelModeValues = ["Off","V/C limit","Tracker"];
+  var CSValues = {"0":"Off","2":"Fault","3":"Bulk","4":"Absorb","5":"Float","6":"Storage","7":"Equalise", "245":"Starting up", "247":"Auto equalise","252":"External control"};
   var latest = data[ data.length-1 ];
 
   $("#solarDatetime").text( `${latest.x} Z` );
@@ -20,13 +20,13 @@ function UpdatePanelValues( data ) {
   $("#temperature").text( `${latest.temperature} \u2103` );
   $("#humidity").text( `${latest.humidity} %` );
 
-  $("#tempMax").text( `${weatherMaxMin.temperature.max} \u2103` );
-  $("#tempMin").text( `${weatherMaxMin.temperature.min} \u2103` );
-  $("#humidMax").text( `${weatherMaxMin.humidity.max} %` );
-  $("#humidMin").text( `${weatherMaxMin.humidity.min} %` );
+  $("#tempMax").text( `${MaxMin.temperature.max} \u2103` );
+  $("#tempMin").text( `${MaxMin.temperature.min} \u2103` );
+  $("#humidMax").text( `${MaxMin.humidity.max} %` );
+  $("#humidMin").text( `${MaxMin.humidity.min} %` );
 
-  // console.log(`1 temp max ${weatherMaxMin.temperature.max}, temp min ${weatherMaxMin.temperature.min}`);
-  // console.log(`1 humd max ${weatherMaxMin.humidity.max}, temp min ${weatherMaxMin.humidity.min}`);
+  // console.log(`1 temp max ${MaxMin.temperature.max}, temp min ${MaxMin.temperature.min}`);
+  // console.log(`1 humd max ${MaxMin.humidity.max}, temp min ${MaxMin.humidity.min}`);
 
 }
 

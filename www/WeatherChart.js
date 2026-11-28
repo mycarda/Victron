@@ -61,8 +61,41 @@ function InitialiseWeatherChart() {
 
 function RenderWeatherChart( data ) {
 
+  var axisBounds = TemperatureAxisRange( MaxMin.temperature.min, MaxMin.temperature.max );
+  console.log(`${axisBounds[0]}, ${axisBounds[1]}`);
+  var axisHumidityBounds = HumidityAxisRange( MaxMin.humidity.min, MaxMin.humidity.max );
+  console.log(`${axisHumidityBounds[0]}, ${axisHumidityBounds[1]}`);
+
   weatherData.datasets[0].data = data;
   weatherData.datasets[1].data = data;
   weatherChart.data = weatherData;
+  weatherChart.options.scales.y.max = axisBounds[1];
+  weatherChart.options.scales.y.min = axisBounds[0];
+  weatherChart.options.scales.y1.max = axisHumidityBounds[1];
+  weatherChart.options.scales.y1.min = axisHumidityBounds[0];
   weatherChart.update();
+
+}
+
+function HumidityAxisRange( hmin, hmax ) {
+  if (hmin > 50) {
+    return [50,100];
+  }
+  return[0,100];
+}
+
+function TemperatureAxisRange( tmin, tmax ) {
+  if (tmax < 10 && tmin > 0) {
+    return [0,10];
+  }
+
+  if (tmax < 15 && tmin > 5) {
+    return [0,15];
+  }
+
+  if (tmax < 20 && tmin > 0) {
+    return [0,20];
+  }
+
+  return [-10, 40];
 }

@@ -29,7 +29,11 @@ var useURL = liveURL;
 
 
 var startDate;
-var weatherMaxMin = {
+var MaxMin = {
+  "solarVoltage" : {"max" : -10000.0, "min" : 10000.0 },
+  "solarPower" : {"max" : -100.0, "min" : 100.0 },
+  "batteryVoltage" : {"max" : -100.0, "min" : 100.0 },
+  "batteryCurrent" : {"max" : -10000.0, "min" : 10000.0 },
   "temperature" : {"max" : -273.0, "min" : 100.0 },
   "humidity" : {"max" : 0.0, "min" : 100.0 }
 }
@@ -141,17 +145,30 @@ function AddAllData( dataLines ) {
       "loadCurrent": dataValues.IL
     };
 
-    weatherMaxMin.temperature.max = Math.max( weatherMaxMin.temperature.max, parseFloat( dataValues.temp ) );
-    weatherMaxMin.temperature.min = Math.min( weatherMaxMin.temperature.min, parseFloat( dataValues.temp ) );
-    weatherMaxMin.humidity.max = Math.max( weatherMaxMin.humidity.max, parseFloat( dataValues.humid ) );
-    weatherMaxMin.humidity.min = Math.min( weatherMaxMin.humidity.min, parseFloat( dataValues.humid ) );
-
+    UpdateMinMax( rowData );
     allData.push( rowData );
   }
-    // console.log(`allData size after load ${allData.length}`);
-    // console.log(allData[10]);
-    // console.log(`temp max ${weatherMaxMin.temperature.max}, temp min ${weatherMaxMin.temperature.min}`);
-    // console.log(`hum max ${weatherMaxMin.humidity.max}, hum min ${weatherMaxMin.humidity.min}`);
+  // console.log(`allData size after load ${allData.length}`);
+  // console.log(allData[10]);
+  // console.log(`temp max ${MaxMin.temperature.max}, temp min ${MaxMin.temperature.min}`);
+  // console.log(`hum max ${MaxMin.humidity.max}, hum min ${MaxMin.humidity.min}`);
+  // console.log(`solar voltage max ${MaxMin.solarVoltage.max}, solar voltage min ${MaxMin.solarVoltage.min}`);
+  // console.log(`solar power max ${MaxMin.solarPower.max}, solar power min ${MaxMin.solarPower.min}`);
+  // console.log(MaxMin);
+}
+
+function DoMaxMin( parameterValue, value ) {
+  parameterValue.max = Math.max( parameterValue.max, value );
+  parameterValue.min = Math.min( parameterValue.min, value );
+}
+
+function UpdateMinMax( data ) {
+  DoMaxMin(MaxMin.batteryVoltage, data.batteryVoltage );
+  DoMaxMin(MaxMin.batteryCurrent, data.batteryCurrent );
+  DoMaxMin(MaxMin.solarVoltage, data.solarVoltage);
+  DoMaxMin(MaxMin.solarPower, data.solarPower );
+  DoMaxMin(MaxMin.temperature, data.temperature );
+  DoMaxMin(MaxMin.humidity, data.humidity );
 }
 
 function InvalidData( dataValues) {
